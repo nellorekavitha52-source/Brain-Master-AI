@@ -7,12 +7,7 @@ answer: 1
 },
 {
 question: "What does CPU stand for?",
-options: [
-"Central Processing Unit",
-"Computer Personal Unit",
-"Central Program Utility",
-"Control Processing User"
-],
+options: ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Control Processing User"],
 answer: 0
 },
 {
@@ -35,12 +30,7 @@ mock: [
     },
     {
         question: "What is the full form of RAM?",
-        options: [
-            "Random Access Memory",
-            "Read Access Memory",
-            "Run Active Memory",
-            "Random Application Module"
-        ],
+        options: ["Random Access Memory", "Read Access Memory", "Run Active Memory", "Random Application Module"],
         answer: 0
     },
     {
@@ -99,12 +89,7 @@ computer: [
     },
     {
         question: "What does DBMS stand for?",
-        options: [
-            "Database Management System",
-            "Data Basic Management Software",
-            "Digital Base Management System",
-            "Database Memory Software"
-        ],
+        options: ["Database Management System", "Data Basic Management Software", "Digital Base Management System", "Database Memory Software"],
         answer: 0
     },
     {
@@ -122,7 +107,151 @@ let score = 0;
 let timer = null;
 let timeLeft = 60;
 let currentCategory = "";
+let finishing = false;
 
+// Show Login or Signup Page
+function showAuthPage(pageId) {
+document.getElementById("login-page").style.display =
+pageId === "login-page" ? "flex" : "none";
+
+document.getElementById("signup-page").style.display =
+    pageId === "signup-page" ? "flex" : "none";
+
+}
+
+// Show or hide password
+function togglePassword(inputId) {
+const input = document.getElementById(inputId);
+
+input.type = input.type === "password" ? "text" : "password";
+
+}
+
+// Signup
+document.getElementById("signup-form").addEventListener("submit", async function(event) {
+event.preventDefault();
+
+const username = document.getElementById("signup-name").value.trim();
+const email = document.getElementById("signup-email").value.trim();
+const password = document.getElementById("signup-password").value;
+const confirmPassword = document.getElementById("confirm-password").value;
+const message = document.getElementById("signup-message");
+
+if (password !== confirmPassword) {
+    message.textContent = "Passwords do not match.";
+    return;
+}
+
+message.textContent = "Creating account...";
+
+try {
+    const response = await fetch("/api/signup", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({username, email, password})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || "Signup failed");
+    }
+
+    message.textContent = "Account created successfully! Please login.";
+
+    document.getElementById("signup-form").reset();
+
+    setTimeout(() => showAuthPage("login-page"), 1200);
+
+} catch (error) {
+    message.textContent = error.message;
+}
+
+});
+
+// Login
+document.getElementById("login-form").addEventListener("submit", async function(event) {
+event.preventDefault();
+
+const email = document.getElementById("login-email").value.trim();
+const password = document.getElementById("login-password").value;
+const message = document.getElementById("login-message");
+
+message.textContent = "Checking login...";
+
+try {
+    const response = await fetch("/api/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({email, password})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || "Login failed");
+    }
+
+    document.getElementById("student-name").textContent = data.username;
+
+    document.getElementById("login-form").reset();
+
+    showDashboard();
+
+} catch (error) {
+    message.textContent = error.message;
+}
+
+});
+
+// Check current login session
+async function checkSession() {
+try {
+const response = await fetch("/api/session");
+const data = await response.json();
+
+    if (data.logged_in) {
+        document.getElementById("student-name").textContent = data.username;
+        showDashboard();
+    } else {
+        showAuthPage("login-page");
+    }
+} catch (error) {
+    showAuthPage("login-page");
+}
+
+}
+
+// Show Dashboard
+function showDashboard() {
+document.getElementById("login-page").style.display = "none";
+document.getElementById("signup-page").style.display = "none";
+document.getElementById("app-container").style.display = "block";
+
+showSection("dashboard");
+
+}
+
+// Logout
+async function logout() {
+if (!confirm("Are you sure you want to logout?")) {
+return;
+}
+
+clearInterval(timer);
+
+try {
+    await fetch("/api/logout", {method: "POST"});
+    document.getElementById("app-container").style.display = "none";
+    document.getElementById("login-form").reset();
+    showAuthPage("login-page");
+} catch (error) {
+    alert("Unable to logout. Please try again.");
+}
+
+}
+
+// Navigation
 function showSection(sectionId) {
 document.querySelectorAll(".page").forEach(page => {
 page.classList.remove("active");
@@ -138,8 +267,13 @@ if (sectionId === "quiz") {
     startQuiz("quiz");
 }
 
+if (sectionId === "results") {
+    loadResults();
 }
 
+}
+
+// Start Quiz
 function startQuiz(category) {
 currentCategory = category;
 currentQuestions = [...(questions[category] || [])];
@@ -151,6 +285,7 @@ if (currentQuestions.length === 0) {
 
 currentIndex = 0;
 score = 0;
+finishing = false;
 timeLeft = category === "mock" ? 180 : 60;
 
 document.querySelectorAll(".page").forEach(page => {
@@ -179,6 +314,7 @@ timer = setInterval(() => {
 
 }
 
+// Display Question
 function displayQuestion() {
 const area = document.getElementById("quiz-area");
 const q = currentQuestions[currentIndex];
@@ -190,8 +326,7 @@ area.innerHTML = `
 
     <div class="options">
         ${q.options.map((option, index) => `
-            <button class="option-btn"
-                onclick="checkAnswer(${index})">
+            <button class="option-btn" onclick="checkAnswer(${index})">
                 ${option}
             </button>
         `).join("")}
@@ -200,6 +335,7 @@ area.innerHTML = `
 
 }
 
+// Check Answer
 function checkAnswer(selected) {
 const buttons = document.querySelectorAll(".option-btn");
 
@@ -223,7 +359,11 @@ setTimeout(() => {
 
 }
 
+// Finish Quiz
 async function finishQuiz() {
+if (finishing) return;
+finishing = true;
+
 clearInterval(timer);
 
 const area = document.getElementById("quiz-area");
@@ -242,11 +382,8 @@ area.innerHTML = `
 try {
     const response = await fetch("/api/save-result", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
+        headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
-            username: "Student",
             category: currentCategory,
             score: score,
             total: total
@@ -264,6 +401,7 @@ try {
 
 }
 
+// Load Results
 async function loadResults() {
 const area = document.getElementById("results-area");
 
@@ -298,6 +436,7 @@ try {
 
 }
 
+// AI Assistant
 function askAI() {
 const input = document.getElementById("ai-question");
 const answer = document.getElementById("ai-answer");
@@ -345,3 +484,6 @@ answer.innerHTML = result
     : "<p>Try asking about Python, HTML, SQL, AI, Machine Learning or Java.</p>";
 
 }
+
+// Start checking login when page loads
+document.addEventListener("DOMContentLoaded", checkSession);
