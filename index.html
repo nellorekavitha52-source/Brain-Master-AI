@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Master AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body><div class="sidebar">
+    <h2>🧠 Brain Master</h2><a href="#" onclick="showSection('dashboard')">🏠 Dashboard</a>
+<a href="#" onclick="showSection('quiz')">📝 Daily Quiz</a>
+<a href="#" onclick="showSection('mock')">📚 Mock Tests</a>
+<a href="#" onclick="showSection('aptitude')">🔢 Aptitude</a>
+<a href="#" onclick="showSection('gk')">🌍 General Knowledge</a>
+<a href="#" onclick="showSection('computer')">💻 Computer Science</a>
+<a href="#" onclick="showSection('ai')">🤖 AI Assistant</a>
+<a href="#" onclick="showSection('results')">📊 My Results</a>
+
+</div><main class="main"><header>
+    <div>
+        <h1>Brain Master AI</h1>
+        <p>Smart Learning. Better Thinking. Higher Success.</p>
+    </div>
+    <div class="profile">👤 Student</div>
+</header><section id="dashboard" class="page active">
+    <h2>Welcome to Brain Master AI! 👋</h2>
+    <p>Improve your knowledge and prepare for competitive exams.</p><div class="cards">
+    <div class="card">
+        <h3>📝 Daily Quiz</h3>
+        <p>Practice daily questions.</p>
+        <button onclick="showSection('quiz')">Start Quiz</button>
+    </div>
+
+    <div class="card">
+        <h3>📚 Mock Tests</h3>
+        <p>Test your exam preparation.</p>
+        <button onclick="showSection('mock')">Start Test</button>
+    </div>
+
+    <div class="card">
+        <h3>🔢 Aptitude</h3>
+        <p>Improve problem-solving skills.</p>
+        <button onclick="showSection('aptitude')">Practice</button>
+    </div>
+
+    <div class="card">
+        <h3>🌍 General Knowledge</h3>
+        <p>Learn new things every day.</p>
+        <button onclick="showSection('gk')">Explore</button>
+    </div>
+
+    <div class="card">
+        <h3>💻 Computer Science</h3>
+        <p>Learn technical concepts.</p>
+        <button onclick="showSection('computer')">Explore</button>
+    </div>
+
+    <div class="card">
+        <h3>🤖 AI Assistant</h3>
+        <p>Ask your learning questions.</p>
+        <button onclick="showSection('ai')">Ask AI</button>
+    </div>
+</div>
+
+</section><section id="quiz" class="page">
+    <h2>Daily Quiz</h2>
+    <div id="quiz-area"></div>
+</section><section id="mock" class="page">
+    <h2>Mock Tests</h2>
+    <p>Choose a practice test.</p>
+    <button onclick="startQuiz('mock')">Start Mock Test</button>
+</section><section id="aptitude" class="page">
+    <h2>Aptitude Practice</h2>
+    <button onclick="startQuiz('aptitude')">Start Aptitude</button>
+</section><section id="gk" class="page">
+    <h2>General Knowledge</h2>
+    <button onclick="startQuiz('gk')">Start GK Quiz</button>
+</section><section id="computer" class="page">
+    <h2>Computer Science</h2>
+    <button onclick="startQuiz('computer')">Start Technical Quiz</button>
+</section><section id="ai" class="page">
+    <h2>AI Assistant</h2>
+    <p>Ask your study-related questions.</p>
+    <input type="text" id="ai-question" placeholder="Type your question...">
+    <button onclick="askAI()">Ask</button>
+    <div id="ai-answer"></div>
+</section><section id="results" class="page">
+    <h2>My Results</h2>
+    <button onclick="loadResults()">View Results</button>
+    <div id="results-area"></div>
+</section></main><script src="{{ url_for('static', filename='script.js') }}"></script></body>
+</html>
