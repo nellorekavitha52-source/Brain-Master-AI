@@ -4,87 +4,251 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brain Master AI</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-</head><body><div class="sidebar">
-    <h2>🧠 Brain Master</h2><a href="#" onclick="showSection('dashboard')">🏠 Dashboard</a>
-<a href="#" onclick="showSection('quiz')">📝 Daily Quiz</a>
-<a href="#" onclick="showSection('mock')">📚 Mock Tests</a>
-<a href="#" onclick="showSection('aptitude')">🔢 Aptitude</a>
-<a href="#" onclick="showSection('gk')">🌍 General Knowledge</a>
-<a href="#" onclick="showSection('computer')">💻 Computer Science</a>
-<a href="#" onclick="showSection('ai')">🤖 AI Assistant</a>
-<a href="#" onclick="showSection('results')">📊 My Results</a>
+</head><body><!-- LOGIN PAGE --><section id="login-page" class="auth-page">
+    <div class="auth-box">
+        <h1>🧠 Brain Master AI</h1>
+        <h2>Student Login</h2>
+        <p>Welcome back! Login to continue learning.</p>    <form id="login-form">
+        <input type="email" id="login-email" placeholder="Enter Email" required>
 
-</div><main class="main"><header>
-    <div>
-        <h1>Brain Master AI</h1>
-        <p>Smart Learning. Better Thinking. Higher Success.</p>
-    </div>
-    <div class="profile">👤 Student</div>
-</header><section id="dashboard" class="page active">
-    <h2>Welcome to Brain Master AI! 👋</h2>
-    <p>Improve your knowledge and prepare for competitive exams.</p><div class="cards">
-    <div class="card">
-        <h3>📝 Daily Quiz</h3>
-        <p>Practice daily questions.</p>
-        <button onclick="showSection('quiz')">Start Quiz</button>
-    </div>
+        <div class="password-box">
+            <input type="password" id="login-password" placeholder="Enter Password" required>
+            <button type="button" onclick="togglePassword('login-password')">👁</button>
+        </div>
 
-    <div class="card">
-        <h3>📚 Mock Tests</h3>
-        <p>Test your exam preparation.</p>
-        <button onclick="showSection('mock')">Start Test</button>
-    </div>
+        <button type="submit">Login</button>
+    </form>
 
-    <div class="card">
-        <h3>🔢 Aptitude</h3>
-        <p>Improve problem-solving skills.</p>
-        <button onclick="showSection('aptitude')">Practice</button>
-    </div>
+    <p id="login-message"></p>
 
-    <div class="card">
-        <h3>🌍 General Knowledge</h3>
-        <p>Learn new things every day.</p>
-        <button onclick="showSection('gk')">Explore</button>
-    </div>
-
-    <div class="card">
-        <h3>💻 Computer Science</h3>
-        <p>Learn technical concepts.</p>
-        <button onclick="showSection('computer')">Explore</button>
-    </div>
-
-    <div class="card">
-        <h3>🤖 AI Assistant</h3>
-        <p>Ask your learning questions.</p>
-        <button onclick="showSection('ai')">Ask AI</button>
-    </div>
+    <p>Don't have an account?
+        <a href="#" onclick="showAuthPage('signup-page')">Create Account</a>
+    </p>
 </div>
 
-</section><section id="quiz" class="page">
-    <h2>Daily Quiz</h2>
-    <div id="quiz-area"></div>
-</section><section id="mock" class="page">
-    <h2>Mock Tests</h2>
-    <p>Choose a practice test.</p>
-    <button onclick="startQuiz('mock')">Start Mock Test</button>
-</section><section id="aptitude" class="page">
-    <h2>Aptitude Practice</h2>
-    <button onclick="startQuiz('aptitude')">Start Aptitude</button>
-</section><section id="gk" class="page">
-    <h2>General Knowledge</h2>
-    <button onclick="startQuiz('gk')">Start GK Quiz</button>
-</section><section id="computer" class="page">
-    <h2>Computer Science</h2>
-    <button onclick="startQuiz('computer')">Start Technical Quiz</button>
-</section><section id="ai" class="page">
-    <h2>AI Assistant</h2>
-    <p>Ask your study-related questions.</p>
-    <input type="text" id="ai-question" placeholder="Type your question...">
-    <button onclick="askAI()">Ask</button>
-    <div id="ai-answer"></div>
-</section><section id="results" class="page">
-    <h2>My Results</h2>
-    <button onclick="loadResults()">View Results</button>
-    <div id="results-area"></div>
-</section></main><script src="{{ url_for('static', filename='script.js') }}"></script></body>
+</section><!-- SIGNUP PAGE --><section id="signup-page" class="auth-page" style="display:none;">
+    <div class="auth-box">
+        <h1>🧠 Brain Master AI</h1>
+        <h2>Create Account</h2>
+        <p>Register and start your preparation.</p>    <form id="signup-form">
+        <input type="text" id="signup-name" placeholder="Student Name" required>
+
+        <input type="email" id="signup-email" placeholder="Email Address" required>
+
+        <div class="password-box">
+            <input type="password" id="signup-password" placeholder="Create Password (8 characters minimum)" required>
+            <button type="button" onclick="togglePassword('signup-password')">👁</button>
+        </div>
+
+        <div class="password-box">
+            <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+            <button type="button" onclick="togglePassword('confirm-password')">👁</button>
+        </div>
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p id="signup-message"></p>
+
+    <p>Already have an account?
+        <a href="#" onclick="showAuthPage('login-page')">Login Here</a>
+    </p>
+</div>
+
+</section><!-- MAIN DASHBOARD --><div id="app-container" style="display:none;"><div class="sidebar">
+    <h2>🧠 Brain Master</h2>
+
+    <a href="#" onclick="showSection('dashboard')">🏠 Dashboard</a>
+    <a href="#" onclick="showSection('quiz')">📝 Daily Quiz</a>
+    <a href="#" onclick="showSection('mock')">📚 Mock Tests</a>
+    <a href="#" onclick="showSection('aptitude')">🔢 Aptitude</a>
+    <a href="#" onclick="showSection('gk')">🌍 General Knowledge</a>
+    <a href="#" onclick="showSection('computer')">💻 Computer Science</a>
+    <a href="#" onclick="showSection('ai')">🤖 AI Assistant</a>
+    <a href="#" onclick="showSection('results')">📊 My Results</a>
+    <a href="#" onclick="showSection('government')">🏛️ Government Exams</a>
+
+    <a href="#" onclick="logout()">🚪 Logout</a>
+</div>
+
+
+<main class="main">
+
+    <header>
+        <div>
+            <h1>Brain Master AI</h1>
+            <p>Smart Learning. Better Thinking. Higher Success.</p>
+        </div>
+
+        <div class="profile">
+            👤 <span id="student-name">Student</span>
+        </div>
+    </header>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active">
+
+        <h2>Welcome to Brain Master AI! 👋</h2>
+        <p>Improve your knowledge and prepare for competitive exams.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>📝 Daily Quiz</h3>
+                <p>Practice daily questions.</p>
+                <button onclick="showSection('quiz')">Start Quiz</button>
+            </div>
+
+            <div class="card">
+                <h3>📚 Mock Tests</h3>
+                <p>Test your exam preparation.</p>
+                <button onclick="showSection('mock')">Start Test</button>
+            </div>
+
+            <div class="card">
+                <h3>🔢 Aptitude</h3>
+                <p>Improve problem-solving skills.</p>
+                <button onclick="showSection('aptitude')">Practice</button>
+            </div>
+
+            <div class="card">
+                <h3>🌍 General Knowledge</h3>
+                <p>Learn new things every day.</p>
+                <button onclick="showSection('gk')">Explore</button>
+            </div>
+
+            <div class="card">
+                <h3>💻 Computer Science</h3>
+                <p>Learn technical concepts.</p>
+                <button onclick="showSection('computer')">Explore</button>
+            </div>
+
+            <div class="card">
+                <h3>🤖 AI Assistant</h3>
+                <p>Ask your learning questions.</p>
+                <button onclick="showSection('ai')">Ask AI</button>
+            </div>
+
+            <div class="card">
+                <h3>🏛️ Government Exams</h3>
+                <p>Explore government job opportunities.</p>
+                <button onclick="showSection('government')">Explore Exams</button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- DAILY QUIZ -->
+    <section id="quiz" class="page">
+        <h2>Daily Quiz</h2>
+        <div id="quiz-area"></div>
+    </section>
+
+
+    <!-- MOCK TEST -->
+    <section id="mock" class="page">
+        <h2>Mock Tests</h2>
+        <p>Choose a practice test.</p>
+        <button onclick="startQuiz('mock')">Start Mock Test</button>
+    </section>
+
+
+    <!-- APTITUDE -->
+    <section id="aptitude" class="page">
+        <h2>Aptitude Practice</h2>
+        <button onclick="startQuiz('aptitude')">Start Aptitude</button>
+    </section>
+
+
+    <!-- GK -->
+    <section id="gk" class="page">
+        <h2>General Knowledge</h2>
+        <button onclick="startQuiz('gk')">Start GK Quiz</button>
+    </section>
+
+
+    <!-- COMPUTER -->
+    <section id="computer" class="page">
+        <h2>Computer Science</h2>
+        <button onclick="startQuiz('computer')">Start Technical Quiz</button>
+    </section>
+
+
+    <!-- AI ASSISTANT -->
+    <section id="ai" class="page">
+        <h2>🤖 AI Assistant</h2>
+        <p>Ask your study-related questions.</p>
+
+        <input type="text" id="ai-question" placeholder="Type your question...">
+        <button onclick="askAI()">Ask</button>
+
+        <div id="ai-answer"></div>
+    </section>
+
+
+    <!-- RESULTS -->
+    <section id="results" class="page">
+        <h2>📊 My Results</h2>
+        <button onclick="loadResults()">View Results</button>
+        <div id="results-area"></div>
+    </section>
+
+
+    <!-- GOVERNMENT EXAMS -->
+    <section id="government" class="page">
+        <h2>🏛️ Government Exams</h2>
+        <p>Explore official government examination websites.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>📋 SSC</h3>
+                <p>CGL, CHSL, MTS and GD Exams.</p>
+                <a href="https://ssc.gov.in/" target="_blank" rel="noopener">Official Website</a>
+            </div>
+
+            <div class="card">
+                <h3>🏦 Banking</h3>
+                <p>IBPS and SBI recruitment exams.</p>
+                <a href="https://www.ibps.in/" target="_blank" rel="noopener">IBPS Website</a>
+            </div>
+
+            <div class="card">
+                <h3>🚆 Railway</h3>
+                <p>Railway recruitment information.</p>
+                <a href="https://www.rrbcdg.gov.in/" target="_blank" rel="noopener">RRB Website</a>
+            </div>
+
+            <div class="card">
+                <h3>👮 Police Jobs</h3>
+                <p>Police recruitment opportunities.</p>
+                <a href="https://slprb.ap.gov.in/" target="_blank" rel="noopener">AP Police Website</a>
+            </div>
+
+            <div class="card">
+                <h3>🇮🇳 UPSC</h3>
+                <p>Civil Services and other UPSC exams.</p>
+                <a href="https://upsc.gov.in/" target="_blank" rel="noopener">UPSC Website</a>
+            </div>
+
+            <div class="card">
+                <h3>🌟 AP Government Jobs</h3>
+                <p>Andhra Pradesh government notifications.</p>
+                <a href="https://www.ap.gov.in/" target="_blank" rel="noopener">AP Government Website</a>
+            </div>
+
+            <div class="card">
+                <h3>🌟 Telangana Jobs</h3>
+                <p>Telangana government notifications.</p>
+                <a href="https://www.telangana.gov.in/" target="_blank" rel="noopener">Telangana Website</a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+</div><script src="{{ url_for('static', filename='script.js') }}"></script></body>
 </html>
