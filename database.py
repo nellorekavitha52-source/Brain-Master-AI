@@ -2,7 +2,6 @@ import sqlite3
 
 DB_NAME = "brainmaster.db"
 
-
 def get_connection():
     conn = sqlite3.connect(DB_NAME)
     conn.row_factory = sqlite3.Row
@@ -13,18 +12,17 @@ def initialize_database():
     conn = get_connection()
     cursor = conn.cursor()
 
-    # Students Table
+    # Users table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT NOT NULL,
             email TEXT UNIQUE NOT NULL,
-            password TEXT NOT NULL,
-            date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            password TEXT NOT NULL
         )
     """)
 
-    # Results Table
+    # Results table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS results (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -36,7 +34,7 @@ def initialize_database():
         )
     """)
 
-    # Existing database migration
+    # Add user_id to existing results table if needed
     cursor.execute("PRAGMA table_info(results)")
     columns = [row["name"] for row in cursor.fetchall()]
 
